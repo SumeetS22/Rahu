@@ -7,19 +7,26 @@ interface SectionCardProps {
   children: React.ReactNode;
   className?: string;
   index?: number;
+  variant?: "gold" | "teal" | "purple";
 }
 
-export function SectionCard({ title, children, className = "", index = 0 }: SectionCardProps) {
+export function SectionCard({ title, children, className = "", index = 0, variant = "gold" }: SectionCardProps) {
+  const accentColors = {
+    gold: "bg-gold",
+    teal: "bg-teal",
+    purple: "bg-purple",
+  };
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2, margin: "80px" }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
-      className={`bg-white rounded-2xl p-5 sm:p-6 lg:p-10 shadow-premium border border-navy-100 hover:shadow-premium-lg hover:border-gold/20 transition-all duration-300 ${className}`}
+      transition={{ duration: 0.94, ease: [0.22, 1, 0.36, 1] }}
+      className={`glass rounded-2xl p-6 sm:p-8 lg:p-10 border-white/10 ${className}`}
     >
-      <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-navy mb-4 sm:mb-6 flex items-center gap-2">
-        <span className="w-1 h-8 bg-gold rounded-full" />
+      <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-6 flex items-center gap-2">
+        <span className={`w-1 h-8 ${accentColors[variant]} rounded-full`} />
         {title}
       </h3>
       {children}

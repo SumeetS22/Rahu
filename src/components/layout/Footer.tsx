@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const footerLinks = [
@@ -8,7 +9,6 @@ const footerLinks = [
   { href: "/packages", label: "Packages" },
   { href: "/events", label: "Events" },
   { href: "/blog", label: "Blog" },
-  { href: "/shop", label: "Shop" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -21,7 +21,7 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-navy text-white">
+    <footer className="bg-dark border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="flex flex-col md:flex-row justify-between items-center gap-8">
           <motion.div
@@ -30,12 +30,16 @@ export function Footer() {
             viewport={{ once: true, amount: 0.2, margin: "80px" }}
             className="text-center md:text-left"
           >
-            <Link href="/" className="text-3xl font-bold text-gold">
-              RAHU
+            <Link href="/" className="inline-block">
+              <div className="relative h-14 w-[140px] sm:h-16 sm:w-[160px]">
+                <Image
+                  src="/rahu-logo.png"
+                  alt="RAHU - Rapid Access Hub for Unified Growth"
+                  fill
+                  className="object-contain object-left"
+                />
+              </div>
             </Link>
-            <p className="mt-2 text-navy-200 text-sm max-w-md">
-              Rapid Access Hub for Unified Growth
-            </p>
           </motion.div>
 
           <motion.div
@@ -48,7 +52,7 @@ export function Footer() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-navy-200 hover:text-gold transition-colors duration-200 font-medium py-2 min-h-[44px] flex items-center justify-center active:text-gold"
+                className="text-white/70 font-medium py-2 min-h-[44px] flex items-center justify-center"
               >
                 {link.label}
               </Link>
@@ -66,7 +70,7 @@ export function Footer() {
                 key={social.label}
                 href={social.href}
                 aria-label={social.label}
-                className="w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-navy-600 flex items-center justify-center hover:bg-gold transition-colors duration-200 min-w-[44px] min-h-[44px] active:bg-gold"
+                className="w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-white/10 flex items-center justify-center min-w-[44px] min-h-[44px] text-white"
               >
                 <svg
                   className="w-5 h-5"
@@ -84,7 +88,7 @@ export function Footer() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.2, margin: "80px" }}
-          className="mt-12 pt-8 border-t border-navy-600 text-center text-navy-300 text-sm"
+          className="mt-12 pt-8 border-t border-white/10 text-center text-white/50 text-sm"
         >
           <p>&copy; {new Date().getFullYear()} RAHU. All rights reserved.</p>
         </motion.div>

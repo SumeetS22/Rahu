@@ -3,9 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --navy: #0A1F44;
-  --gold: #C9A227;
-  --white: #FFFFFF;
+  --dark: #0a0a0a;
+  --gold: #FFD700;
+  --teal: #06B6D4;
+  --purple: #8B5CF6;
 }
 
 html {
@@ -14,7 +15,7 @@ html {
 }
 
 body {
-  @apply bg-white text-navy antialiased;
+  @apply antialiased bg-dark text-white;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }
@@ -23,13 +24,54 @@ body {
   .text-balance {
     text-wrap: balance;
   }
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold via-gold-200 to-gold-400;
+    background-size: 200% auto;
+    animation: gradientShift 11.3s ease infinite;
+  }
+  .text-gradient-logo {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold via-teal to-purple;
+  }
 }
 
-/* Premium gradient overlays */
-.gradient-navy-gold {
-  background: linear-gradient(135deg, var(--navy) 0%, #0d2a5a 50%, #0f3568 100%);
+/* Grain texture overlay */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+.grain > * {
+  position: relative;
+  z-index: 1;
 }
 
-.gradient-gold-subtle {
-  background: linear-gradient(135deg, rgba(201, 162, 39, 0.1) 0%, rgba(201, 162, 39, 0.05) 100%);
+/* Premium gradient backgrounds */
+.gradient-hero {
+  background: linear-gradient(135deg, #0a0a0a 0%, #171717 30%, #0f172a 70%, #0a0a0a 100%);
+}
+
+.gradient-mesh {
+  position: relative;
+  background: 
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 215, 0, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(139, 92, 246, 0.1), transparent),
+    radial-gradient(ellipse 60% 40% at 0% 80%, rgba(6, 182, 212, 0.1), transparent),
+    #0a0a0a;
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }

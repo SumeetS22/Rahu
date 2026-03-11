@@ -32,15 +32,15 @@ const podcastEpisodes = [
 export default function BlogPage() {
   return (
     <div>
-      <section className="relative overflow-hidden gradient-navy-gold text-white py-16 sm:py-20 lg:py-32">
+      <section className="relative overflow-hidden gradient-mesh py-16 sm:py-20 lg:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 1.13 }}
           >
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold">Blog & Podcast</h1>
-            <p className="mt-4 sm:mt-6 text-base sm:text-xl text-navy-200 max-w-3xl">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white">Blog & Podcast</h1>
+            <p className="mt-4 sm:mt-6 text-base sm:text-xl text-white/80 max-w-3xl">
               Build authority through voice and visibility. Insights, strategies, and conversations
               for growth-focused entrepreneurs.
             </p>
@@ -48,7 +48,7 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 lg:py-28 bg-white">
+      <section className="py-12 sm:py-16 lg:py-28 bg-dark-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -56,8 +56,8 @@ export default function BlogPage() {
             viewport={{ once: true }}
             className="mb-16"
           >
-            <h2 className="text-2xl sm:text-3xl font-bold text-navy">Latest Articles</h2>
-            <p className="mt-4 text-navy-600">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">Latest Articles</h2>
+            <p className="mt-4 text-white/80">
               Strategies and insights to accelerate your business growth.
             </p>
           </motion.div>
@@ -68,17 +68,17 @@ export default function BlogPage() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="group bg-navy-50 rounded-2xl overflow-hidden border border-navy-100 hover:border-gold/30 transition-colors"
+                transition={{ delay: i * 0.19 }}
+                className="bg-dark-800/80 backdrop-blur rounded-2xl overflow-hidden border border-white/10"
               >
-                <div className="h-48 bg-navy/10" />
+                <div className="h-48 bg-dark/50" />
                 <div className="p-6">
                   <span className="text-sm font-medium text-gold">{post.category}</span>
-                  <h3 className="mt-2 text-xl font-bold text-navy group-hover:text-gold transition-colors">
+                  <h3 className="mt-2 text-xl font-bold text-white">
                     {post.title}
                   </h3>
-                  <p className="mt-2 text-navy-600 text-sm">{post.excerpt}</p>
-                  <p className="mt-4 text-sm text-navy-500">{post.date}</p>
+                  <p className="mt-2 text-white/80 text-sm">{post.excerpt}</p>
+                  <p className="mt-4 text-sm text-white/60">{post.date}</p>
                 </div>
               </motion.article>
             ))}
@@ -86,7 +86,7 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 lg:py-28 bg-navy-50">
+      <section className="py-12 sm:py-16 lg:py-28 bg-dark-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -94,8 +94,8 @@ export default function BlogPage() {
             viewport={{ once: true }}
             className="mb-16"
           >
-            <h2 className="text-2xl sm:text-3xl font-bold text-navy">RAHU Podcast</h2>
-            <p className="mt-4 text-navy-600">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">RAHU Podcast</h2>
+            <p className="mt-4 text-white/80">
               Build credibility and trust. Reach a wider audience. Position as a thought leader.
             </p>
           </motion.div>
@@ -106,17 +106,17 @@ export default function BlogPage() {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 sm:p-6 bg-white rounded-xl border border-navy-100 hover:shadow-premium transition-shadow"
+                transition={{ delay: i * 0.19 }}
+                className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 sm:p-6 bg-dark-700/80 backdrop-blur rounded-xl border border-white/10"
               >
                 <div className="w-16 h-16 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
                   <span className="text-gold text-2xl">▶</span>
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-lg font-bold text-navy">{ep.title}</h3>
-                  <p className="text-sm text-navy-600">{ep.guest}</p>
+                  <h3 className="text-lg font-bold text-white">{ep.title}</h3>
+                  <p className="text-sm text-white/80">{ep.guest}</p>
                 </div>
-                <button className="px-6 py-3 bg-navy text-white font-semibold rounded-lg hover:bg-navy-600 transition-colors min-h-[48px] w-full sm:w-auto active:bg-navy-700">
+                <button className="px-6 py-3 bg-gold text-dark font-semibold rounded-lg min-h-[48px] w-full sm:w-auto active:bg-gold-600">
                   Listen
                 </button>
               </motion.div>
