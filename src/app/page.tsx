@@ -67,9 +67,9 @@ export default function HomePage() {
       <section className="relative overflow-hidden gradient-mesh grain min-h-[90vh] flex items-center">
         {/* Floating orbs */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gold/10 rounded-full blur-3xl animate-float" />
-          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-teal/10 rounded-full blur-3xl animate-float" style={{ animationDelay: "2s" }} />
-          <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-purple/10 rounded-full blur-3xl animate-float" style={{ animationDelay: "4s" }} />
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gold/18 rounded-full blur-3xl animate-float" />
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-teal/18 rounded-full blur-3xl animate-float" style={{ animationDelay: "2s" }} />
+          <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-purple/18 rounded-full blur-3xl animate-float" style={{ animationDelay: "4s" }} />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36">

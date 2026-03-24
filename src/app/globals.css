@@ -4,9 +4,9 @@
 
 :root {
   --dark: #0a0a0a;
-  --gold: #FFD700;
-  --teal: #06B6D4;
-  --purple: #8B5CF6;
+  --gold: #ffe033;
+  --teal: #22d3ee;
+  --purple: #a78bfa;
 }
 
 html {
@@ -25,12 +25,12 @@ body {
     text-wrap: balance;
   }
   .text-gradient-gold {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold via-gold-200 to-gold-400;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-yellow-200 via-gold-200 to-amber-300;
     background-size: 200% auto;
     animation: gradientShift 11.3s ease infinite;
   }
   .text-gradient-logo {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold via-teal to-purple;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-yellow-200 via-cyan-300 to-violet-400;
   }
 }
 
@@ -55,15 +55,15 @@ body {
 
 /* Premium gradient backgrounds */
 .gradient-hero {
-  background: linear-gradient(135deg, #0a0a0a 0%, #171717 30%, #0f172a 70%, #0a0a0a 100%);
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a22 30%, #121a2a 70%, #0a0a0a 100%);
 }
 
 .gradient-mesh {
   position: relative;
   background: 
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 215, 0, 0.15), transparent),
-    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(139, 92, 246, 0.1), transparent),
-    radial-gradient(ellipse 60% 40% at 0% 80%, rgba(6, 182, 212, 0.1), transparent),
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 230, 80, 0.26), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(167, 139, 250, 0.2), transparent),
+    radial-gradient(ellipse 60% 40% at 0% 80%, rgba(34, 211, 238, 0.2), transparent),
     #0a0a0a;
 }
 

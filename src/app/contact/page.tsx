@@ -5,10 +5,52 @@ import { motion } from "framer-motion";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    setError(null);
+    setLoading(true);
+
+    try {
+      const form = e.currentTarget;
+      const formData = new FormData(form);
+
+      const body = {
+        name: formData.get("name") ?? "",
+        email: formData.get("email") ?? "",
+        phone: formData.get("phone") ?? "",
+        city: formData.get("city") ?? "",
+        company: formData.get("company") ?? "",
+        industry: formData.get("industry") ?? "",
+        website: formData.get("website") ?? "",
+        goal: formData.get("goal") ?? "",
+        message: formData.get("message") ?? "",
+      };
+
+      const res = await fetch("/api/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        const msg =
+          typeof data.error === "string" && data.error.length > 0
+            ? data.error
+            : "Failed to submit. Please try again.";
+        throw new Error(msg);
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to submit. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -42,8 +84,8 @@ export default function ContactPage() {
               </div>
               <h2 className="font-display text-2xl font-bold text-white">Thank You!</h2>
               <p className="mt-4 text-white/80">
-                We&apos;ve received your application. Our team will reach out to you within 24-48
-                hours.
+                Application submitted successfully. We&apos;ve sent a confirmation email to your
+                address. Our team will contact you soon.
               </p>
             </motion.div>
           ) : (
@@ -63,7 +105,7 @@ export default function ContactPage() {
                   name="name"
                   required
                   className="w-full px-4 py-3.5 rounded-lg border border-white/20 bg-dark-800/50 text-white placeholder:text-white/50 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition-all min-h-[48px] text-base"
-                  placeholder="Your name"
+                  placeholder="Enter your full name"
                 />
               </div>
               <div>
@@ -77,32 +119,82 @@ export default function ContactPage() {
                   name="email"
                   required
                   className="w-full px-4 py-3.5 rounded-lg border border-white/20 bg-dark-800/50 text-white placeholder:text-white/50 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition-all min-h-[48px] text-base"
-                  placeholder="you@company.com"
+                  placeholder="Enter your Email"
                 />
               </div>
               <div>
                 <label htmlFor="phone" className="block text-sm font-medium text-white/90 mb-2">
-                  Phone
+                  Phone *
                 </label>
                 <input
                   type="tel"
                   inputMode="tel"
                   id="phone"
                   name="phone"
+                  required
                   className="w-full px-4 py-3.5 rounded-lg border border-white/20 bg-dark-800/50 text-white placeholder:text-white/50 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition-all min-h-[48px] text-base"
-                  placeholder="+91 6207961106"
+                  placeholder="Enter your phone number"
+                />
+              </div>
+              <div>
+                <label htmlFor="city" className="block text-sm font-medium text-white/90 mb-2">
+                  City
+                </label>
+                <input
+                  type="text"
+                  id="city"
+                  name="city"
+                  className="w-full px-4 py-3.5 rounded-lg border border-white/20 bg-dark-800/50 text-white placeholder:text-white/50 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition-all min-h-[48px] text-base"
+                  placeholder="Enter your city"
                 />
               </div>
               <div>
                 <label htmlFor="company" className="block text-sm font-medium text-white/90 mb-2">
-                  Company / Business
+                  Company/Business
                 </label>
                 <input
                   type="text"
                   id="company"
                   name="company"
                   className="w-full px-4 py-3.5 rounded-lg border border-white/20 bg-dark-800/50 text-white placeholder:text-white/50 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition-all min-h-[48px] text-base"
-                  placeholder="Your company name"
+                  placeholder="Enter your company or business name"
+                />
+              </div>
+              <div>
+                <label htmlFor="industry" className="block text-sm font-medium text-white/90 mb-2">
+                  Industry
+                </label>
+                <input
+                  type="text"
+                  id="industry"
+                  name="industry"
+                  className="w-full px-4 py-3.5 rounded-lg border border-white/20 bg-dark-800/50 text-white placeholder:text-white/50 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition-all min-h-[48px] text-base"
+                  placeholder="Enter your industry"
+                />
+              </div>
+              <div>
+                <label htmlFor="website" className="block text-sm font-medium text-white/90 mb-2">
+                  Website
+                </label>
+                <input
+                  type="url"
+                  inputMode="url"
+                  id="website"
+                  name="website"
+                  className="w-full px-4 py-3.5 rounded-lg border border-white/20 bg-dark-800/50 text-white placeholder:text-white/50 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition-all min-h-[48px] text-base"
+                  placeholder="https://yourwebsite.com"
+                />
+              </div>
+              <div>
+                <label htmlFor="goal" className="block text-sm font-medium text-white/90 mb-2">
+                  Primary Goal
+                </label>
+                <input
+                  type="text"
+                  id="goal"
+                  name="goal"
+                  className="w-full px-4 py-3.5 rounded-lg border border-white/20 bg-dark-800/50 text-white placeholder:text-white/50 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition-all min-h-[48px] text-base"
+                  placeholder="What is your primary goal with RAHU?"
                 />
               </div>
               <div>
@@ -118,11 +210,15 @@ export default function ContactPage() {
                   placeholder="Tell us about your business and growth goals..."
                 />
               </div>
+              {error && (
+                <p className="text-red-400 text-sm">{error}</p>
+              )}
               <motion.button
                 type="submit"
-                className="w-full py-4 bg-gold text-dark font-bold rounded-lg min-h-[52px] active:bg-gold-600"
+                disabled={loading}
+                className="w-full py-4 bg-gold text-dark font-bold rounded-lg min-h-[52px] active:bg-gold-600 disabled:opacity-70 disabled:cursor-not-allowed"
               >
-                Submit Application
+                {loading ? "Submitting..." : "Submit Application"}
               </motion.button>
             </motion.form>
           )}
